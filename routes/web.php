@@ -3,9 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CameraController;
 
+// Halaman utama = daftar kamera
 Route::get('/', [CameraController::class, 'index'])->name('cameras.index');
-Route::get('/cameras', [CameraController::class, 'index']);
+
+// Tambah kamera baru
 Route::post('/cameras', [CameraController::class, 'store'])->name('cameras.store');
+
+// Fullscreen tampilan kamera
 Route::get('/cameras/{id}/fullscreen', [CameraController::class, 'fullscreen'])->name('cameras.fullscreen');
-Route::post('/camera/store', [CameraController::class, 'store'])->name('camera.store');
+
+// Hapus kamera
+Route::delete('/cameras/{id}', [CameraController::class, 'destroy'])->name('cameras.destroy');
 

@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ $camera->name }}</title>
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            height: 100%;
-            background-color: black;
-        }
-        iframe {
-            width: 100vw;
-            height: 100vh;
-            border: none;
-            object-fit: cover;
-        }
-    </style>
-</head>
-<body>
-    <iframe src="{{ $camera->embed_url }}" allowfullscreen></iframe>
-</body>
-</html>
+@extends('layouts.app')
+
+@section('content')
+<div class="container-fluid py-4 d-flex justify-content-center align-items-center" style="height:100vh; background-color:#000;">
+    <iframe 
+        src="{{ $camera->embed_url }}" 
+        allowfullscreen
+        style="width:100%; max-width:1200px; height:80vh; border:0;">
+    </iframe>
+</div>
+@endsection

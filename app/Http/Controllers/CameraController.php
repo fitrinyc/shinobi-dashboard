@@ -36,8 +36,17 @@ class CameraController extends Controller
         return redirect()->route('cameras.index')->with('success', 'Kamera berhasil ditambahkan!');
     }
 
-    public function fullscreen($id) {
-    $camera = Camera::findOrFail($id);
-    return view('cameras.fullscreen', compact('camera'));
-}
+    public function fullscreen($id)
+    {
+        $camera = Camera::findOrFail($id);
+        return view('cameras.fullscreen', compact('camera'));
+    }
+
+    public function destroy($id)
+    {
+        $camera = Camera::findOrFail($id);
+        $camera->delete();
+
+        return redirect()->route('cameras.index')->with('success', 'Kamera berhasil dihapus!');
+    }
 }
